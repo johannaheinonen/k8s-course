@@ -1,4 +1,4 @@
-# Deploying the First Complete Application: Networking, Configuration, and Scaling
+# The First Complete Application: Building and Exposing Applications in Kubernetes
 
 Simple nginx application was created with two commands. 
 ```
