@@ -129,7 +129,7 @@ resource "aws_security_group" "k8s_nodes" {
 
 resource "aws_instance" "controller" {
   ami                         = data.aws_ami.debian13.id
-  instance_type               = "t3.large"
+  instance_type               = "t3.medium"
   key_name                    = "vockey"
   subnet_id                   = data.aws_subnet.k8s.id
   associate_public_ip_address = true
@@ -149,7 +149,7 @@ resource "aws_instance" "controller" {
 
 resource "aws_instance" "worker1" {
   ami                         = data.aws_ami.debian13.id
-  instance_type               = "t3.large"
+  instance_type               = "t3.medium"
   key_name                    = "vockey"
   subnet_id                   = data.aws_subnet.k8s.id
   associate_public_ip_address = true
