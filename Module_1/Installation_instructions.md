@@ -33,7 +33,8 @@ ip-172-31-14-7   Ready    control-plane   41m   v1.37.0
 In Kubernetes cluster all worker nodes need to be joined to the controller. This is done with join-command:  ```sudo kubeadm token create --print-join-command```  which gives the output:
 ```
 sudo kubeadm join <Controller node IP-address>:6443 \  
-  --token abcdef.1234567890123456 \  
+  --token abcdef.1234567890123456 \
+  --discovery-token-ca-cert-hash sha256:xxxxxxxx
 ```
 copy this command, it is later run in the worker node.  
 
