@@ -435,15 +435,15 @@ monitoring-grafana                        NodePort    10.106.126.216   <none>   
 ```
 Open a web browser and navigate to: ```http://<node-public-ip>:31315```. Replace <node-public-ip> with the public IP address of any Kubernetes node. Ensure that the port number matches the NodePort assigned to the service. Kubernetes automatically allocates this port, so the value may differ between environments or after recreating the service.  
 
-<img src="./pictures/grafana_login.png" width="700">
+<img src="../pictures/grafana_login.png" width="700">
 
 It is possible to use PromQL (Prometheus Query Language) to retrieve, analyze, and aggregate metrics collected from Kubernetes clusters and applications. PromQL enables users to explore system behavior, monitor resource utilization, create alerts, and build custom Grafana visualizations based on real-time and historical metric data.  
 
-<img src="./pictures/grafana_query.png" width="700">  
+<img src="../pictures/grafana_query.png" width="700">  
 
 Grafana provides a set of visualization options and includes pre-built dashboards for common Kubernetes monitoring scenarios. In addition, organizations can create customized dashboards to monitor application-specific metrics.
 
-<img src="./pictures/grafana_dashboards.png" width="700">
+<img src="../pictures/grafana_dashboards.png" width="700">
 
 Summary:  
 - metrics source: kubelet in each cluster node
