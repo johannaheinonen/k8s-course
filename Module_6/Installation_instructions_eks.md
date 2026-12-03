@@ -48,7 +48,9 @@ terraform init
 terraform plan
 terraform apply
 ```
-8. Check from AWS console that EKS cluster is being created. This procedure takes about 10 minutes.  
+8. Check from AWS console that EKS cluster is being created. This procedure takes about 10 minutes.
+
+<img src="../pictures/console-eks.png" width="700">
 
 9. When EKS is succesfully installed, configure ```kubectl``` to access the created cluster ```k8s-course-eks``` using AWS credentials:
 ```
