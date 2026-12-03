@@ -20,15 +20,26 @@ provider "aws" {
 }
 
 #################################################
-# EXISTING SUBNETS 
+# CURRENT ACCOUNT
+#################################################
+
+data "aws_caller_identity" "current" {}
+
+locals {
+  lab_role_arn = "arn:aws:iam::${data.aws_caller_identity.current.account_id}:role/LabRole"
+}
+
+
+#################################################
+# EXISTING SUBNETS
 #################################################
 
 data "aws_subnet" "eks_a" {
-  id = "subnet-0eaadd530028520ea" # us-east-1a
+  id = "subnet-0a3e04b4bf3aef414" # us-east-1a
 }
 
 data "aws_subnet" "eks_b" {
-  id = "subnet-0ba82cac970484157" # us-east-1b
+  id = "subnet-06021de0ae39a6977" # us-east-1b
 }
 
 #################################################
@@ -37,7 +48,7 @@ data "aws_subnet" "eks_b" {
 
 resource "aws_eks_cluster" "eks" {
   name     = "k8s-course-eks"
-  role_arn = "arn:aws:iam::755736309994:role/LabRole"
+  role_arn = local.lab_role_arn
 
   version = "1.37"
 
@@ -70,12 +81,12 @@ resource "aws_eks_node_group" "workers" {
   cluster_name    = aws_eks_cluster.eks.name
   node_group_name = "workers"
 
-  node_role_arn = "arn:aws:iam::755736309994:role/LabRole"
+  node_role_arn = local.lab_role_arn
 
   subnet_ids = [
-    data.aws_subnet.eks_a.id,
-    data.aws_subnet.eks_b.id
-  ]
+      data.aws_subnet.eks_a.id,
+      data.aws_subnet.eks_b.id
+    ]
 
   instance_types = ["t3.medium"]
 
@@ -97,13 +108,13 @@ resource "aws_eks_node_group" "workers" {
 
 resource "aws_eks_access_entry" "labrole" {
   cluster_name  = aws_eks_cluster.eks.name
-  principal_arn = "arn:aws:iam::755736309994:role/LabRole"
+  principal_arn = local.lab_role_arn
   type          = "STANDARD"
 }
 
 resource "aws_eks_access_policy_association" "labrole_admin" {
   cluster_name  = aws_eks_cluster.eks.name
-  principal_arn = "arn:aws:iam::755736309994:role/LabRole"
+  principal_arn = local.lab_role_arn
 
   policy_arn = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
 
