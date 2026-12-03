@@ -35,11 +35,11 @@ locals {
 #################################################
 
 data "aws_subnet" "eks_a" {
-  id = "subnet-0a3e04b4bf3aef414" # us-east-1a
+  id = "subnet-xxxxxxxxxxxxxxxxx" # Add subnet id here
 }
 
 data "aws_subnet" "eks_b" {
-  id = "subnet-06021de0ae39a6977" # us-east-1b
+  id = "subnet-xxxxxxxxxxxxxxxxx" # Add subnet id here from different AZ
 }
 
 #################################################
