@@ -49,7 +49,7 @@ resource "aws_eks_cluster" "eks" {
 
   tags = {
     Environment = "course"
-  Test = "github-actions" }
+  }
 
   vpc_config {
     subnet_ids = [
