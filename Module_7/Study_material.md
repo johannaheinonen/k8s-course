@@ -116,7 +116,7 @@ YrxcyF8DrdOriJcB
 ```
 Log into argocd GUI: ```http://a463a9f8577df4eb4af8c834dddfeb7c-2144493079.us-east-1.elb.amazonaws.com```  
 
-<img src="./pictures/argocd_gui.png" width=700>
+<img src="../pictures/argocd_gui.png" width=700>
 
 3. Create and Apply AppProject and Application resources
 An **AppProject** groups Applications together to enforce multi-tenancy, security, and governance. Every Application must be assigned to an AppProject. While the default project has no restrictions, custom projects restrict:  
