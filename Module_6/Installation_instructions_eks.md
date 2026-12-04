@@ -3,8 +3,8 @@
 **The target:** Deploy an Amazon EKS cluster and a single worker node using Terraform (eks/main.tf). In this lab exercise the default VPC is used.    
 
 **Prerequisites:**   
-- A Linux workstation with the required tools installed and configured, including Terraform, kubectl, AWS CLI and SSH access.
-- AWS credentials are exported:  
+- A Linux workstation with the required tools installed and configured, including Terraform, kubectl, AWS CLI and SSH access. Especially remember to export AWS credentials:
+
 ```
 export AWS_ACCESS_KEY_ID="..."
 export AWS_SECRET_ACCESS_KEY="..."
