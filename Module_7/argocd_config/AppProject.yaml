@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: course-project
+  namespace: argocd
+spec:
+  description: Kubernetes course applications
+
+  sourceRepos:
+    - https://github.com/johannaheinonen/k8s-course.git
+
+  destinations:
+    - namespace: default
+      server: https://kubernetes.default.svc
+
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+
+  namespaceResourceWhitelist:
+    - group: '*'
+      kind: '*'
