@@ -1,11 +1,11 @@
 terraform {
   required_version = ">= 1.5"
 
-  backend "s3" {
-    bucket = "k8s-course-terraform-state-123456"
-    key    = "argocd/terraform.tfstate"
-    region = "us-east-1"
-  }
+  #backend "s3" {
+  #  bucket = "k8s-course-terraform-state-123456"
+  #  key    = "argocd/terraform.tfstate"
+  #  region = "us-east-1"
+  #}
 
   required_providers {
     kubernetes = {
