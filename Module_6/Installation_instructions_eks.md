@@ -48,6 +48,27 @@ terraform init
 terraform plan
 terraform apply
 ```
+If terraform apply gives an error  
+```
+│ Error: creating EKS Access Entry (k8s-course-eks:arn:aws:iam::975050003114:role/LabRole): operation error EKS: CreateAccessEntry, https response error StatusCode: 409, RequestID: 200ee252-ed85-40c6-884d-9246b66a40ae, ResourceInUseException:
+The specified access entry resource is already in use on this cluster.
+│
+│   with aws_eks_access_entry.labrole,
+│   on main.tf line 109, in resource "aws_eks_access_entry" "labrole":
+│  109: resource "aws_eks_access_entry" "labrole" {
+```
+this is because the access entry already exists. This can be checked with command: 
+```
+aws eks list-access-entries --cluster-name k8s-course-eks
+{
+    "accessEntries": [
+        "arn:aws:iam::975050003114:role/LabRole",
+        "arn:aws:iam::975050003114:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS"
+    ]
+}
+```
+In this case the error can be ignored.  
+
 8. Check from AWS console that EKS cluster is being created. This procedure takes about 10 minutes.
 
 <img src="../pictures/eks-console.png" width="1000">
