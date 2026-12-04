@@ -50,8 +50,8 @@ terraform apply
 ```
 If terraform apply gives an error  
 ```
-│ Error: creating EKS Access Entry (k8s-course-eks:arn:aws:iam::975050003114:role/LabRole): operation error EKS: CreateAccessEntry, https response error StatusCode: 409, RequestID: 200ee252-ed85-40c6-884d-9246b66a40ae, ResourceInUseException:
-The specified access entry resource is already in use on this cluster.
+│ Error: creating EKS Access Entry (k8s-course-eks:arn:aws:iam::975050003114:role/LabRole): operation error EKS: CreateAccessEntry, https response error StatusCode: 409,
+RequestID: 200ee252-ed85-40c6-884d-9246b66a40ae, ResourceInUseException: The specified access entry resource is already in use on this cluster.
 │
 │   with aws_eks_access_entry.labrole,
 │   on main.tf line 109, in resource "aws_eks_access_entry" "labrole":
