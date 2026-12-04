@@ -67,7 +67,7 @@ aws eks list-access-entries --cluster-name k8s-course-eks
     ]
 }
 ```
-In this case the error can be ignored.  
+If the access entry exists the error can be ignored.  
 
 8. Check from AWS console that EKS cluster is being created. This procedure takes about 10 minutes.
 
