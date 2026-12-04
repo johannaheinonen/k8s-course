@@ -3,7 +3,14 @@
 **The target:** Deploy an Amazon EKS cluster and a single worker node using Terraform (eks/main.tf). In this lab exercise the default VPC is used.    
 
 **Prerequisites:**   
-- A Linux workstation with the required tools installed and configured, including Terraform, kubectl, AWS CLI, AWS credentials and SSH access.  
+- A Linux workstation with the required tools installed and configured, including Terraform, kubectl, AWS CLI and SSH access.
+- AWS credentials are exported:  
+```
+export AWS_ACCESS_KEY_ID="..."
+export AWS_SECRET_ACCESS_KEY="..."
+export AWS_SESSION_TOKEN="..."
+export AWS_DEFAULT_REGION="eu-north-1"
+```
 - The ```kubeadm``` based Kubernetes installation and related EC2 instances have been deleted. Also the old ```main.tf``` and ```terraform.tfstate``` from the workstation are deleted.    
 
 In the **workstation**:  
@@ -48,26 +55,7 @@ terraform init
 terraform plan
 terraform apply
 ```
-If terraform apply gives an error  
-```
-│ Error: creating EKS Access Entry (k8s-course-eks:arn:aws:iam::975050003114:role/LabRole): operation error EKS: CreateAccessEntry, https response error StatusCode: 409,
-RequestID: 200ee252-ed85-40c6-884d-9246b66a40ae, ResourceInUseException: The specified access entry resource is already in use on this cluster.
-│
-│   with aws_eks_access_entry.labrole,
-│   on main.tf line 109, in resource "aws_eks_access_entry" "labrole":
-│  109: resource "aws_eks_access_entry" "labrole" {
-```
-this is because the access entry already exists. This can be checked with command: 
-```
-aws eks list-access-entries --cluster-name k8s-course-eks
-{
-    "accessEntries": [
-        "arn:aws:iam::975050003114:role/LabRole",
-        "arn:aws:iam::975050003114:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS"
-    ]
-}
-```
-If the access entry exists the error can be ignored.  
+
 
 8. Check from AWS console that EKS cluster is being created. This procedure takes about 10 minutes.
 
